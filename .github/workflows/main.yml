@@ -1,0 +1,30 @@
+name: Build DLL
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Setup MSBuild
+      uses: microsoft/setup-msbuild@v2
+
+    - name: Build Release x64
+      run: msbuild Standoff2Cheat.sln /p:Configuration=Release /p:Platform=x64 /m
+
+    - name: Upload DLL
+      uses: actions/upload-artifact@v4
+      with:
+        name: Standoff2Cheat
+        path: |
+          **/*.dll
+          **/Release/**
